@@ -70,6 +70,46 @@ jobs:
     #- name: Update dependency graph
     #  uses: advanced-security/maven-dependency-submission-action@571e99aab1055c2e71a1e2309b9691de18d6b7d6
 
+  # Every build must succeed, with one exception: GitHub sometimes finds no runner, macOS ARM above all, and
+  # cancels the job before it starts. Such a build has no runner and ran no step, so it says nothing about the
+  # code. One of them does not block the deployment, unless it is the Ubuntu build, which the deployment takes
+  # its compiled classes from. A build that ran and failed, on any runner, always blocks it.
+  build-result:
+    runs-on: ubuntu-latest
+    needs: build
+    if: always()
+    permissions:
+      actions: read
+
+    steps:
+    - name: Check the builds
+      env:
+        GH_TOKEN: ${{ github.token }}
+        JOBS_URL: repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}/jobs
+      run: |
+        set -euo pipefail
+        builds=$(gh api "$JOBS_URL?per_page=100" --jq '[.jobs[] | select(.name | startswith("build ("))]')
+        if [ "$(jq length <<<"$builds")" -eq 0 ]; then
+          echo "::error::No build job found."
+          exit 1
+        fi
+        not_run='.conclusion != "success" and (.runner_id // 0) == 0 and (.steps | length) == 0'
+        failed=$(jq -r ".[] | select(.conclusion != \"success\") | select(($not_run) | not)
+          | \"\(.name): \(.conclusion)\"" <<<"$builds")
+        missing=$(jq -r ".[] | select($not_run) | .name" <<<"$builds")
+        if [ -n "$failed" ]; then
+          echo "::error::Failed builds: $(paste -sd ',' <<<"$failed")"
+          exit 1
+        fi
+        if [ -z "$missing" ]; then
+          exit 0
+        fi
+        if [ "$(wc -l <<<"$missing")" -gt 1 ] || [ "$missing" = "build (ubuntu-latest)" ]; then
+          echo "::error::Builds that got no runner: $(paste -sd ',' <<<"$missing")"
+          exit 1
+        fi
+        echo "::warning::$missing got no runner and did not run; it does not block the deployment."
+
   versions:
     runs-on: ubuntu-latest
     outputs:
@@ -95,8 +135,11 @@ jobs:
 
   deploy:
     runs-on: ubuntu-latest
-    needs: [build, versions]
-    if: needs.versions.outputs.deploy == 'true' && github.event_name != 'pull_request' && github.repository == 'advantest/flexmark-java'
+    needs: [build-result, versions]
+    if: >-
+      !cancelled() && needs.build-result.result == 'success' && needs.versions.result == 'success'
+      && needs.versions.outputs.deploy == 'true' && github.event_name != 'pull_request'
+      && github.repository == 'advantest/flexmark-java'
     # Two pushes to one branch must not deploy at the same time, and a deployment is never cancelled halfway.
     concurrency:
       group: deploy-${{ github.ref }}
