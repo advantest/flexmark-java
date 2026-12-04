@@ -1,7 +1,20 @@
 # flexmark-java
 
+Advantest Europe GmbH forked flexmark-java in 2023 from the upstream release 0.64.8. The fork's releases start with
+0.64.9 and carry a release date in their version, e.g. `0.64.9-20240604-1441`. All sections up to and including 0.64.8
+describe upstream releases of flexmark-java.
+
 [TOC]: # ""
 
+- [0.65.2](#0652)
+- [0.65.1](#0651)
+- [0.65.0](#0650)
+- [0.64.14](#06414)
+- [0.64.13](#06413)
+- [0.64.12](#06412)
+- [0.64.11](#06411)
+- [0.64.10](#06410)
+- [0.64.9](#0649)
 - [0.64.8](#0648)
 - [0.64.6](#0646)
 - [0.64.4](#0644)
@@ -116,6 +129,82 @@
 - [0.40.4](#0404)
 - [0.40.2](#0402)
 - [0.40.0](#0400)
+
+## 0.65.2
+
+Released as `0.65.2-20260519-1651`.
+
+* Remove: the Advantest-specific extensions PlantUML, figures and math. They are maintained in a separate repository
+  now, see [advantest/flexmark-extensions](https://github.com/advantest/flexmark-extensions).
+* Merge: avoid using reflection, fixes [vsch/flexmark-java#577](https://github.com/vsch/flexmark-java/issues/577),
+  see upstream pull request [vsch/flexmark-java#578](https://github.com/vsch/flexmark-java/pull/578).
+* Fix: resolving file paths on Windows in `flexmark-test-util`, use `/` as path separator in URLs and handle both
+  `file:/` and `file://` URLs.
+* Fix: use `StandardCharsets.UTF_8` for all stream and byte encoding operations instead of the platform's default
+  charset.
+* Fix: normalize line endings of resource stream content and of content included by the jekyll-tag extension to LF.
+* Fix: locale-dependent test cases and tests failing with Java 21.
+
+## 0.65.1
+
+Released as `0.65.1-20251030-1701`.
+
+* Fix: parsing PlantUML code blocks containing lines starting with `@`.
+
+## 0.65.0
+
+Released as `0.65.0-20251027-2130`.
+
+* Change: PlantUML code blocks no longer include the line break after `@enduml`, the same as fenced code blocks.
+* Change: PlantUML extension uses PlantUML 1.2025.9.
+
+## 0.64.14
+
+Released as `0.64.14-20251024-1824`.
+
+* Add: publishing to GitHub Packages.
+* Change: the PlantUML version is managed in the dependency management, so that users can override it.
+* Fix: formatted PlantUML code always uses `\n` line breaks, also on Windows.
+
+## 0.64.13
+
+Released as `0.64.13-20250310-1604`.
+
+* Change: PlantUML extension customizes the attributes of generated SVG images, so that SVG files linked and SVG
+  code embedded in Markdown get the same image size.
+
+## 0.64.12
+
+Released as `0.64.12-20250227-1143`.
+
+* Change: increase the visibility of methods in the PlantUML extension (`flexmark-ext-plantuml`) for customization.
+
+## 0.64.11
+
+Released as `0.64.11-20241016-1520`.
+
+* Fix: footnote back link references are appended to the end of the footnote's last paragraph, or put into a new
+  paragraph if there is none.
+
+## 0.64.10
+
+Released as `0.64.10-20240927-1457`.
+
+* Add: PlantUML extension renders fenced code blocks with PlantUML code, with a renderer option to turn that off.
+* Change: compile for Java 21 (previously 11). The build requires Java 21 or newer and Maven 3.9.x.
+* Change: license Advantest's extensions under the BSD license.
+* Fix: tests failing with OpenJDK 21 or newer.
+
+## 0.64.9
+
+Released as `0.64.9-20240604-1441`. First release of the fork.
+
+* Add: PlantUML extension, rendering PlantUML code blocks and images linking PlantUML files as SVG, with figure
+  captions.
+* Add: figures extension, rendering images within `figure` tags with a `figcaption`.
+* Add: math extension, parsing and rendering inline and display mode math formulas.
+* Fix: rendering anchor ref IDs of headings with ID attributes in HTML, see upstream discussion
+  [vsch/flexmark-java#565](https://github.com/vsch/flexmark-java/discussions/565).
 
 ## 0.64.8
 
