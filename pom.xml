@@ -772,6 +772,12 @@
             <url>http://opensource.org/licenses/BSD-2-Clause</url>
             <distribution>repo</distribution>
         </license>
+        <license>
+            <name>BSD 3-Clause License</name>
+            <url>https://opensource.org/licenses/BSD-3-Clause</url>
+            <distribution>repo</distribution>
+            <comments>Applies to files carrying the header SPDX-License-Identifier: BSD-3-Clause</comments>
+        </license>
     </licenses>
 
     <developers>

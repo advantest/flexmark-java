@@ -605,7 +605,10 @@ Copyright (c) 2015-2016 Atlassian and others.
 
 Copyright (c) 2016-2023, Vladimir Schneider.
 
-BSD (2-clause) licensed, see [LICENSE.txt] file.
+Copyright (c) 2022-2026, Advantest Europe GmbH.
+
+BSD (2-clause) licensed, see [LICENSE.txt] file. Files carrying the header line
+`SPDX-License-Identifier: BSD-3-Clause` are BSD (3-clause) licensed, see [LICENSES/BSD-3-Clause.txt].
 
 [Admonition Extension, Material for MkDocs]: https://squidfunk.github.io/mkdocs-material/reference/admonitions/
 [CommonMark]: https://commonmark.org
@@ -620,6 +623,7 @@ BSD (2-clause) licensed, see [LICENSE.txt] file.
 [Jekyll]: https://jekyllrb.com
 [Kramdown]: https://kramdown.gettalong.org
 [LICENSE.txt]: LICENSE.txt
+[LICENSES/BSD-3-Clause.txt]: LICENSES/BSD-3-Clause.txt
 [League/CommonMark]: https://github.com/thephpleague/commonmark
 [Markdown]: https://daringfireball.net/projects/markdown/
 [Markdown Navigator]: https://github.com/vsch/idea-multimarkdown
