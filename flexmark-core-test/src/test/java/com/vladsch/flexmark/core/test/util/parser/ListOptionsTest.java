@@ -1,3 +1,8 @@
+/*
+ * Copyright © 2026 Advantest Europe GmbH
+ * SPDX-License-Identifier: BSD-3-Clause
+ */
+
 package com.vladsch.flexmark.core.test.util.parser;
 
 import com.vladsch.flexmark.parser.ListOptions;

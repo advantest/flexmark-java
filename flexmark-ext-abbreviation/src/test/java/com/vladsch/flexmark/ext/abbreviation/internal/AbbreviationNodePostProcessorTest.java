@@ -1,3 +1,8 @@
+/*
+ * Copyright © 2024-2026 Advantest Europe GmbH
+ * SPDX-License-Identifier: BSD-3-Clause
+ */
+
 package com.vladsch.flexmark.ext.abbreviation.internal;
 
 import static org.junit.Assert.assertTrue;

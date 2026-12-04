@@ -1,3 +1,8 @@
+/*
+ * Copyright © 2026 Advantest Europe GmbH
+ * SPDX-License-Identifier: BSD-3-Clause
+ */
+
 package com.vladsch.flexmark.util.sequence;
 
 import org.junit.Test;

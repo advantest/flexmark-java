@@ -1,3 +1,8 @@
+/*
+ * Copyright © 2023-2026 Advantest Europe GmbH
+ * SPDX-License-Identifier: BSD-3-Clause
+ */
+
 package com.vladsch.flexmark.ext.attributes;
 
 import com.vladsch.flexmark.ast.Heading;
